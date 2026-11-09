@@ -11,6 +11,7 @@ import TablePaginationComp from './TablePaginationComp.tsx';
 import { PaginationArguments } from './TablePaginationComp.tsx';
 import TableStatusFilterBar from "./TableStatusFilterBar.tsx";
 import { ChevronDownIcon } from '../../icons/index.ts';
+import { useNavigate } from "react-router-dom";
 
 type enumColors = 'primary' | 'success' | 'error' | 'warning' | 'info' | 'light' | 'dark' | 'noColor';
 type tableCellTypes = 'enum' | 'datetime' | 'date' | 'number' | 'mobile' | 'text' | 'customComponent';
@@ -85,6 +86,7 @@ export default function TableComp({
     if (filter.sortDir !== sortDir) return false;
     return true;
   }
+  const navigate = useNavigate();
   // Create headers including action buttons column if provided
   const headers = [
     ...columns.map((column) => (
@@ -369,7 +371,13 @@ export default function TableComp({
               {actionButtons.map((actionButton) => (
                 <button
                   key={actionButton.name}
-                  onClick={() => actionButton.onClick ? actionButton.onClick(item) : actionButton.url ? window.location.href = actionButton.url.replace(':id', item.id) : null}
+                  onClick={() => {
+                    if (actionButton.onClick) {
+                      actionButton.onClick(item);
+                    } else if (actionButton.url) {
+                      navigate(actionButton.url.replace(':id', String(item.id)));
+                    }
+                  }}
                   className={`inline-flex items-center px-1 py-0 text-lg font-bold rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 ${actionButton.className}`}
                   title={actionButton.label}
                 >

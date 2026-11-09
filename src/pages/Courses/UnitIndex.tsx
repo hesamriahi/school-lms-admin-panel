@@ -2,6 +2,7 @@ import PageBreadcrumb from "../../components/common/PageBreadCrumb.tsx";
 import Button from "../../components/ui/button/Button.tsx";
 import TableComp, { ActionButtonType, TableColumnType } from "../../components/tables/TableComp.tsx";
 import { TableActionButtonEditIcon, PlusIcon } from "../../icons/index.ts";
+import { FilterItemType } from "../../components/tables/TableFilterComp.tsx";
 import { useNavigate, useParams } from "react-router-dom";
 import PageMeta from "../../components/common/PageMeta";
 import { Permission } from "../../classes/Permission.ts";
@@ -17,20 +18,8 @@ export default function UnitIndex() {
     { name: "id", label: "شناسه", type: "number", notNumberFormat: true },
     { name: "title", label: "عنوان", type: "text", textLimit: 30 },
     { name: "en_title", label: "عنوان انگلیسی", type: "text", textLimit: 30 },
-    { name: "priority", label: "اولویت", type: "number", notNumberFormat: true },
-    { name: "duration", label: "مدت", type: "number", notNumberFormat: true },
-    {
-      name: "is_private",
-      label: "خصوصی",
-      type: "enum",
-      enumValues: [
-        { key: 1, color: "warning", label: "بله" },
-        { key: true, color: "warning", label: "بله" },
-        { key: 0, color: "success", label: "خیر" },
-        { key: false, color: "success", label: "خیر" },
-      ],
-    },
     { name: "created_at", label: "تاریخ ثبت", type: "datetime" },
+    { name: "updated_at", label: "آخرین ویرایش", type: "datetime" },
   ];
 
   const actionButtons: ActionButtonType[] = [
@@ -43,9 +32,13 @@ export default function UnitIndex() {
     },
   ];
 
+  const filterItems: FilterItemType[] = [
+    { name: "title", label: "عنوان", type: "text", columnSize: 1 },
+  ];
+
   return (
     <>
-      <PageMeta title="لیست دروس" />
+      <PageMeta title="لیست جلسات دوره" />
       <Button
         className="mb-3"
         variant="success"
@@ -53,17 +46,19 @@ export default function UnitIndex() {
         startIcon={<PlusIcon />}
         onClick={() => navigate(ROUTES.courseUnitCreate.replace(":id", String(courseId)))}
       >
-        درس جدید
+        جلسه جدید
       </Button>
-      <PageBreadcrumb pageTitle="لیست دروس دوره" />
+      <PageBreadcrumb pageTitle="لیست جلسات دوره" />
       <div className="space-y-3">
         <TableComp
           apiRequestUrl={`api/admin/courses/${courseId}/units`}
           columns={columns}
           dataPathInApiRequest="data.units.data"
           actionButtons={actionButtons}
+          filterItems={filterItems}
           wantPagination={true}
           paginationPathInApiRequest="data.units"
+          needExcelExport={false}
         />
       </div>
     </>

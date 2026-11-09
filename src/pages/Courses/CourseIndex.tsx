@@ -52,7 +52,7 @@ export default function CourseIndex() {
     },
     {
       name: "units",
-      label: "دروس",
+      label: "جلسات",
       icon: <ListIcon />,
       url: ROUTES.courseUnitsIndex,
       className: "hover:text-gray-800 dark:text-gray-400 dark:hover:text-white/90",

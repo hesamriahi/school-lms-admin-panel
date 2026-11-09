@@ -4,15 +4,17 @@ import PageMeta from "../../components/common/PageMeta";
 import ComponentCard from "../../components/common/ComponentCard";
 import Label from "../../components/form/Label";
 import Input from "../../components/form/input/InputField";
+import TextArea from "../../components/form/input/TextArea";
 import FileInput from "../../components/form/input/FileInput";
+import UploaderField from "../../components/form/input/UploaderField";
 import Switch from "../../components/form/switch/Switch";
 import Button from "../../components/ui/button/Button";
-import ApiRequest from "../../classes/ApiRequest";
+import ApiRequest, { ApiResponse } from "../../classes/ApiRequest";
 import ToastrNotification from "../../classes/ToastrNotification";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { ROUTES } from "../../routes";
 import { Permission } from "../../classes/Permission.ts";
-import { MediaDisplay, mediaUrl, submitAdminResource } from "../../utils/adminForm";
+import { MediaDisplay, mediaUrl } from "../../utils/adminForm";
 
 export default function UnitCreateEdit() {
   if (Permission.check(["super_admin"]) === false) return <Navigate to={ROUTES.home} replace />;
@@ -24,9 +26,10 @@ export default function UnitCreateEdit() {
   const [form, setForm] = useState({
     title: "",
     en_title: "",
-    duration: 0,
-    priority: 1,
-    is_private: false,
+    duration: "" as string | number,
+    priority: "" as string | number,
+    description: "",
+    is_private: true,
     is_active: true,
     meta_title: "",
     meta_description: "",
@@ -35,7 +38,8 @@ export default function UnitCreateEdit() {
     video: null as MediaDisplay | null,
   });
   const [mainImageFile, setMainImageFile] = useState<File | null>(null);
-  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [videoUuid, setVideoUuid] = useState<string | null>(null);
+  const [videoPreviewUrl, setVideoPreviewUrl] = useState<string | null>(null);
   const [fileUploads, setFileUploads] = useState<File[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -46,10 +50,11 @@ export default function UnitCreateEdit() {
         setForm({
           title: data.title ?? "",
           en_title: data.en_title ?? "",
-          duration: data.duration ?? 0,
-          priority: data.priority ?? 1,
-          is_private: Boolean(Number(data.is_private)),
-          is_active: Boolean(Number(data.is_active)),
+          duration: data.duration ?? "",
+          priority: data.priority ?? "",
+          description: data.description ?? "",
+          is_private: data.is_private === undefined || data.is_private === null ? true : Boolean(Number(data.is_private)),
+          is_active: data.is_active === undefined || data.is_active === null ? true : Boolean(Number(data.is_active)),
           meta_title: data.meta_title ?? "",
           meta_description: data.meta_description ?? "",
           slug: data.slug ?? "",
@@ -66,35 +71,37 @@ export default function UnitCreateEdit() {
       ToastrNotification.error("عنوان فارسی و انگلیسی الزامی است");
       return;
     }
-    if (!isUpdateMode && !mainImageFile) {
-      ToastrNotification.error("تصویر اصلی درس الزامی است");
-      return;
-    }
     setIsSubmitting(true);
     try {
-      const hasFiles = Boolean(mainImageFile || videoFile || fileUploads.length);
+      const hasFiles = Boolean(mainImageFile || fileUploads.length);
       const payload: Record<string, any> = {
         title: form.title,
         en_title: form.en_title,
-        duration: form.duration,
-        priority: form.priority,
+        duration: form.duration === "" ? null : form.duration,
+        priority: form.priority === "" ? null : form.priority,
+        description: form.description || null,
         is_private: form.is_private ? 1 : 0,
         is_active: form.is_active ? 1 : 0,
-        meta_title: form.meta_title,
-        meta_description: form.meta_description,
-        slug: form.slug,
+        meta_title: form.meta_title || null,
+        meta_description: form.meta_description || null,
+        slug: form.slug || null,
       };
+      if (videoUuid) payload.video_uuid = videoUuid;
       if (mainImageFile) payload.main_image = mainImageFile;
-      if (videoFile) payload.video = videoFile;
-      if (fileUploads.length) payload["files[]"] = fileUploads;
-      const response = await submitAdminResource(
+      if (fileUploads.length) payload[hasFiles ? "files[]" : "files"] = fileUploads;
+      if (isUpdateMode && hasFiles) payload._method = "PATCH";
+
+      const response: ApiResponse = await ApiRequest.call(
         isUpdateMode ? `api/admin/courses/${courseId}/units/${unitId}` : `api/admin/courses/${courseId}/units`,
-        isUpdateMode,
+        isUpdateMode && !hasFiles ? "PATCH" : "POST",
         payload,
+        null,
+        true,
+        true,
         hasFiles
       );
       if (response.success) navigate(ROUTES.courseUnitsIndex.replace(":id", String(courseId)));
-      else ToastrNotification.error(response.message || "خطا در ذخیره درس");
+      else ToastrNotification.error(response.message || "خطا در ذخیره جلسه");
     } catch (error) {
       console.log("error in UnitCreateEdit", error);
     } finally {
@@ -106,16 +113,17 @@ export default function UnitCreateEdit() {
     () => (mainImageFile ? URL.createObjectURL(mainImageFile) : mediaUrl(form.main_image)),
     [mainImageFile, form.main_image]
   );
+
   const currentVideoUrl = useMemo(
-    () => (videoFile ? URL.createObjectURL(videoFile) : form.video?.url || ""),
-    [videoFile, form.video]
+    () => videoPreviewUrl || form.video?.url || "",
+    [videoPreviewUrl, form.video]
   );
 
   return (
     <div>
-      <PageMeta title={isUpdateMode ? "ویرایش درس" : "ایجاد درس"} />
-      <PageBreadcrumb pageTitle={isUpdateMode ? "ویرایش درس" : "ایجاد درس"} />
-      <ComponentCard title="اطلاعات درس">
+      <PageMeta title={isUpdateMode ? "ویرایش جلسه" : "ایجاد جلسه"} />
+      <PageBreadcrumb pageTitle={isUpdateMode ? "ویرایش جلسه" : "ایجاد جلسه"} />
+      <ComponentCard title="اطلاعات جلسه">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div>
             <Label>عنوان</Label>
@@ -127,11 +135,19 @@ export default function UnitCreateEdit() {
           </div>
           <div>
             <Label>مدت (دقیقه)</Label>
-            <Input type="number" value={form.duration} onChange={(e) => setForm({ ...form, duration: parseInt(e.target.value) || 0 })} />
+            <Input
+              type="number"
+              value={form.duration}
+              onChange={(e) => setForm({ ...form, duration: e.target.value === "" ? "" : parseInt(e.target.value) || 0 })}
+            />
           </div>
           <div>
             <Label>اولویت</Label>
-            <Input type="number" value={form.priority} onChange={(e) => setForm({ ...form, priority: parseInt(e.target.value) || 0 })} />
+            <Input
+              type="number"
+              value={form.priority}
+              onChange={(e) => setForm({ ...form, priority: e.target.value === "" ? "" : parseInt(e.target.value) || 0 })}
+            />
           </div>
           <div>
             <Label>اسلاگ</Label>
@@ -142,22 +158,49 @@ export default function UnitCreateEdit() {
             <Input value={form.meta_title} onChange={(e) => setForm({ ...form, meta_title: e.target.value })} />
           </div>
           <div className="md:col-span-2">
+            <Label>توضیحات</Label>
+            <TextArea rows={5} value={form.description} onChange={(value) => setForm({ ...form, description: value })} />
+          </div>
+          <div className="md:col-span-2">
             <Label>متا توضیحات</Label>
             <Input value={form.meta_description} onChange={(e) => setForm({ ...form, meta_description: e.target.value })} />
           </div>
+          <div className="md:col-span-2">
+            <Label>ویدئو</Label>
+            {currentVideoUrl && (
+              <video src={currentVideoUrl} className="mb-3 max-h-40 w-full max-w-md rounded-lg bg-black object-contain" controls />
+            )}
+            <UploaderField
+              name="file"
+              multiple={false}
+              accept={["video/mp4", "video/mpeg", "video/webm", "video/quicktime"]}
+              placeholder="ویدئو را انتخاب یا اینجا رها کنید"
+              onSuccess={(uuid, file) => {
+                setVideoUuid(uuid);
+                setVideoPreviewUrl((prev) => {
+                  if (prev) URL.revokeObjectURL(prev);
+                  return URL.createObjectURL(file);
+                });
+              }}
+              onRemove={() => {
+                setVideoUuid(null);
+                setVideoPreviewUrl((prev) => {
+                  if (prev) URL.revokeObjectURL(prev);
+                  return null;
+                });
+              }}
+              onError={(error) => ToastrNotification.error(error.message || "خطا در آپلود ویدئو")}
+            />
+          </div>
           <div>
-            <Label>{isUpdateMode ? "تصویر اصلی (اختیاری)" : "تصویر اصلی"}</Label>
+            <Label>تصویر اصلی</Label>
             {currentImageUrl && <img src={currentImageUrl} alt="" className="mb-3 h-20 w-20 rounded-lg object-cover" />}
             <FileInput accept="image/jpeg,image/png,image/jpg,image/webp" onChange={(e) => setMainImageFile(e.target.files?.[0] ?? null)} />
           </div>
           <div>
-            <Label>ویدیو</Label>
-            {currentVideoUrl && <video src={currentVideoUrl} className="mb-3 h-20 w-32 rounded-lg object-cover" controls />}
-            <FileInput accept="video/mp4,video/mpeg,video/webm" onChange={(e) => setVideoFile(e.target.files?.[0] ?? null)} />
-          </div>
-          <div>
             <Label>فایل‌ها</Label>
             <FileInput multiple onChange={(e) => setFileUploads(e.target.files ? Array.from(e.target.files) : [])} />
+            <p className="mt-1 text-xs text-gray-400">pdf، doc، zip و مشابه</p>
           </div>
           {isLoaded && (
             <>
@@ -166,7 +209,7 @@ export default function UnitCreateEdit() {
                 <div className="mt-2">
                   <Switch
                     key={`is_private-${form.is_private}`}
-                    label="درس خصوصی است"
+                    label="جلسه خصوصی است"
                     defaultChecked={form.is_private}
                     onChange={(checked) => setForm({ ...form, is_private: checked })}
                   />
@@ -177,7 +220,7 @@ export default function UnitCreateEdit() {
                 <div className="mt-2">
                   <Switch
                     key={`is_active-${form.is_active}`}
-                    label="درس فعال است"
+                    label="جلسه فعال است"
                     defaultChecked={form.is_active}
                     onChange={(checked) => setForm({ ...form, is_active: checked })}
                   />
