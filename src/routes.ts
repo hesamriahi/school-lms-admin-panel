@@ -31,6 +31,9 @@ export const ROUTES = {
     courseUnitsIndex: '/courses/:id/units',
     courseUnitCreate: '/courses/:id/units/create',
     courseUnitEdit: '/courses/:id/units/:unitId/edit',
+    // tickets
+    ticketIndex: '/tickets',
+    ticketShow: '/tickets/:id',
     // plans
     planIndex: '/plans',
     planCreate: '/plans/create',

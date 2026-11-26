@@ -54,6 +54,8 @@ import ProvinceIndex from './pages/Areas/ProvinceIndex';
 import ProvinceCreateEdit from './pages/Areas/ProvinceCreateEdit';
 import CityIndex from './pages/Areas/CityIndex';
 import CityCreateEdit from './pages/Areas/CityCreateEdit';
+import TicketIndex from './pages/Tickets/TicketIndex';
+import TicketShow from './pages/Tickets/TicketShow';
 
 
 
@@ -88,6 +90,9 @@ export default function App() {
             <Route path={ROUTES.courseUnitsIndex} element={<UnitIndex />} />
             <Route path={ROUTES.courseEdit} element={<CourseCreateEdit />} />
             <Route path={ROUTES.courseIndex} element={<CourseIndex />} />
+
+            <Route path={ROUTES.ticketIndex} element={<TicketIndex />} />
+            <Route path={ROUTES.ticketShow} element={<TicketShow />} />
             {/* Plans */}
             <Route path={ROUTES.planIndex} element={<PlanIndex />} />
             <Route path={ROUTES.planCreate} element={<PlanCreateEdit />} />

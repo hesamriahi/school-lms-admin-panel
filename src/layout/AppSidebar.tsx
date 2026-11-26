@@ -67,7 +67,15 @@ const navItems: NavItem[] = [
     subItems: [
       { name: 'دسته‌بندی‌ها', icon: <FolderIcon />, path: ROUTES.categoryIndex, requiredPermissions: ['super_admin'] },
       { name: 'دوره‌ها', icon: <DocsIcon />, path: ROUTES.courseIndex, requiredPermissions: ['super_admin'] },
-      { name: 'پلن‌ها', icon: <TaskIcon />, path: ROUTES.planIndex, requiredPermissions: ['super_admin'] }
+      { name: 'پلن‌ها', icon: <TaskIcon />, path: ROUTES.planIndex, requiredPermissions: ['super_admin'] },
+      { name: 'تیکت ها', icon: <ChatIcon />, path: ROUTES.ticketIndex, requiredPermissions: ['super_admin'] }
+    ],
+    requiredPermissions: ['super_admin']
+  },
+  {
+    icon: <DocsIcon />,
+    name: 'رزرو نوبت',
+    subItems: [
     ],
     requiredPermissions: ['super_admin']
   },
