@@ -76,6 +76,8 @@ const navItems: NavItem[] = [
     icon: <DocsIcon />,
     name: 'رزرو نوبت',
     subItems: [
+      { name: 'اتاق ها', icon: <BoxIcon />, path: ROUTES.roomIndex, requiredPermissions: ['super_admin'] },
+      { name: 'درمانگرها', icon: <UserIcon />, path: ROUTES.therapistIndex, requiredPermissions: ['super_admin'] },
     ],
     requiredPermissions: ['super_admin']
   },

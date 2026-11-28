@@ -34,6 +34,9 @@ export const ROUTES = {
     // tickets
     ticketIndex: '/tickets',
     ticketShow: '/tickets/:id',
+    // appointment booking
+    roomIndex: '/rooms',
+    therapistIndex: '/therapists',
     // plans
     planIndex: '/plans',
     planCreate: '/plans/create',

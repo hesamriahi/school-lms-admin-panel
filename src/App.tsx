@@ -56,6 +56,9 @@ import CityIndex from './pages/Areas/CityIndex';
 import CityCreateEdit from './pages/Areas/CityCreateEdit';
 import TicketIndex from './pages/Tickets/TicketIndex';
 import TicketShow from './pages/Tickets/TicketShow';
+import RoomIndex from './pages/Rooms/RoomIndex';
+import TherapistIndex from './pages/Therapists/TherapistIndex';
+// import TaskKanbanPage from "./pages/task/task-kanban";
 
 
 
@@ -93,6 +96,8 @@ export default function App() {
 
             <Route path={ROUTES.ticketIndex} element={<TicketIndex />} />
             <Route path={ROUTES.ticketShow} element={<TicketShow />} />
+            <Route path={ROUTES.roomIndex} element={<RoomIndex />} />
+            <Route path={ROUTES.therapistIndex} element={<TherapistIndex />} />
             {/* Plans */}
             <Route path={ROUTES.planIndex} element={<PlanIndex />} />
             <Route path={ROUTES.planCreate} element={<PlanCreateEdit />} />
@@ -151,6 +156,7 @@ export default function App() {
             <Route path={ROUTES.adminIndex} element={<AdminsIndex />} />
             {/* checkouts */}
             <Route path={ROUTES.checkoutIndex} element={<CheckoutIndex />} />
+            {/* reservations */}
 
 
 
