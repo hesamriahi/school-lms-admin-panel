@@ -20,6 +20,7 @@ import {
   PageIcon,
   TaskIcon,
   BoltIcon,
+  CalenderIcon,
 } from '../icons';
 import { useSidebar } from '../context/SidebarContext';
 import { ROUTES } from '../routes';
@@ -73,11 +74,13 @@ const navItems: NavItem[] = [
     requiredPermissions: ['super_admin']
   },
   {
-    icon: <DocsIcon />,
-    name: 'رزرو نوبت',
+    icon: <CalenderIcon />,
+    name: 'نوبت دهی',
     subItems: [
       { name: 'اتاق ها', icon: <BoxIcon />, path: ROUTES.roomIndex, requiredPermissions: ['super_admin'] },
       { name: 'درمانگرها', icon: <UserIcon />, path: ROUTES.therapistIndex, requiredPermissions: ['super_admin'] },
+      { name: 'نوبت های امروز', icon: <CalenderIcon />, path: ROUTES.todayReservations, requiredPermissions: ['super_admin'] },
+      { name: 'لیست نوبت ها', icon: <ListIcon />, path: ROUTES.reservationIndex, requiredPermissions: ['super_admin'] },
     ],
     requiredPermissions: ['super_admin']
   },

@@ -37,6 +37,8 @@ export const ROUTES = {
     // appointment booking
     roomIndex: '/rooms',
     therapistIndex: '/therapists',
+    todayReservations: '/today-reservations',
+    reservationIndex: '/reservations',
     // plans
     planIndex: '/plans',
     planCreate: '/plans/create',

@@ -142,11 +142,21 @@ class ApiRequest {
     }
     // handle validation errors
     if (response.status === 422) {
-      const errorMessages = Object.values(result.data).flat(); // همه پیام‌ها رو در یک آرایه می‌ریزه
+      // همه پیام‌ها رو در یک آرایه می‌ریزه
+      const rawErrors = result?.data || result?.errors || {};
+      const errorMessages = Object.values(rawErrors).flat();
       errorMessages.forEach((msg: any) => {
         ToastrNotification.error(msg);
       });
       throw new Error(result.message);
+    }
+    if (response.status === 404) {
+      ToastrNotification.error(result?.message || 'صفحه مورد نظر یافت نشد');
+      throw new Error(result?.message || 'صفحه مورد نظر یافت نشد');
+    }
+    if (response.status === 403) {
+      ToastrNotification.error(result?.message || 'شما اجازه دسترسی به این صفحه را ندارید');
+      throw new Error(result?.message);
     }
 
 

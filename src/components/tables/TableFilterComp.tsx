@@ -140,7 +140,7 @@ export default function TableFilterComp({
                       case 'selectBox':
                         return (
                           <div className={`col-span-1 ${getColumnSpanClass(filterItem.columnSize)}`}>
-                            {/* <Label>{filterItem.label}</Label> */}
+                            <Label>{filterItem.label}</Label>
                             <Select
                               options={filterItem.options?.map((option) => ({
                                 value: option.value?.toString() || '',

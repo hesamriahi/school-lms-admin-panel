@@ -7,6 +7,7 @@ interface HomeApiResponse extends ApiResponse {
     data: {
       settings: object;
       totals: object[];
+      rooms?: object[];
     };
   }
 
@@ -46,6 +47,7 @@ class Settings {
           dispatch(updateHomeSlice({
             settings: apiResponse.data.settings,
             totals: apiResponse.data.totals,
+            rooms: apiResponse.data.rooms ?? [],
             // permissions: apiResponse.data.response.permissions,
             // coreSettings: apiResponse.data.response.coreSettings
           }));
@@ -59,6 +61,7 @@ class Settings {
           dispatch(updateHomeSlice({
             settings: apiResponse.data.settings,
             totals: apiResponse.data.totals,
+            rooms: apiResponse.data.rooms ?? [],
             // permissions: apiResponse.data.response.permissions,
             // coreSettings: apiResponse.data.response.coreSettings
           }));

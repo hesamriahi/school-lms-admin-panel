@@ -58,6 +58,8 @@ import TicketIndex from './pages/Tickets/TicketIndex';
 import TicketShow from './pages/Tickets/TicketShow';
 import RoomIndex from './pages/Rooms/RoomIndex';
 import TherapistIndex from './pages/Therapists/TherapistIndex';
+import TodayReservations from './pages/Reservations/TodayReservations';
+import ReservationIndex from './pages/Reservations/ReservationIndex';
 // import TaskKanbanPage from "./pages/task/task-kanban";
 
 
@@ -157,6 +159,8 @@ export default function App() {
             {/* checkouts */}
             <Route path={ROUTES.checkoutIndex} element={<CheckoutIndex />} />
             {/* reservations */}
+            <Route path={ROUTES.todayReservations} element={<TodayReservations />} />
+            <Route path={ROUTES.reservationIndex} element={<ReservationIndex />} />
 
 
 

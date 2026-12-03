@@ -14,6 +14,7 @@ interface SearchableDropDownListProps {
   dataPath?: string; // مسیر داده در response (مثلاً 'data.users' یا 'data')
   valueKey?: string; // کلید value در هر آیتم (مثلاً 'id')
   labelKey?: string; // کلید label در هر آیتم (مثلاً 'name' یا 'title')
+  getLabel?: (item: any) => string;
   placeholder?: string;
   onChange?: (value: Option | null) => void;
   defaultValue?: Option | null;
@@ -32,6 +33,7 @@ const SearchableDropDownList: React.FC<SearchableDropDownListProps> = ({
   labelKey = 'name',
   placeholder = 'جستجو کنید...',
   onChange,
+  getLabel,
   defaultValue = null,
   disabled = false,
   minSearchLength = 2,
@@ -59,7 +61,7 @@ const SearchableDropDownList: React.FC<SearchableDropDownListProps> = ({
     if (!Array.isArray(data)) return [];
     return data.map((item) => ({
       value: item[valueKey],
-      label: item[labelKey] || String(item[valueKey]),
+      label: getLabel?.(item) || item[labelKey] || String(item[valueKey]),
       ...item, // نگه داشتن تمام داده‌های اصلی
     }));
   };
@@ -106,7 +108,7 @@ const SearchableDropDownList: React.FC<SearchableDropDownListProps> = ({
     } finally {
       setIsLoading(false);
     }
-  }, [apiUrl, searchParamName, dataPath, valueKey, labelKey, minSearchLength]);
+  }, [apiUrl, searchParamName, dataPath, valueKey, labelKey, minSearchLength, getLabel]);
 
   // Debounce برای جستجو - منتظر می‌ماند تا کاربر تایپ کردن را متوقف کند
   useEffect(() => {

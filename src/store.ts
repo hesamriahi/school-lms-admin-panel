@@ -7,14 +7,14 @@ const homeSlice = createSlice({
   initialState : {
     settings : {},
     totals : {},
-    //permissions: [],
+    rooms: [],
     //coreSettings: {}
   },
   reducers : {
     updateHomeSlice : (state, action) => {
       state.settings = action.payload.settings;
       state.totals = action.payload.totals;
-      //state.permissions = action.payload.permissions;
+      state.rooms = action.payload.rooms;
       //state.coreSettings = action.payload.coreSettings;
     }
   }
