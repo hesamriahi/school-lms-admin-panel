@@ -1,5 +1,6 @@
 export const ROUTES = {
     home: '/',
+    icons: '/icons',
     login: '/login',
     profile: '/profile',
     calendar: '/calendar',
@@ -34,6 +35,14 @@ export const ROUTES = {
     // tickets
     ticketIndex: '/tickets',
     ticketShow: '/tickets/:id',
+    // electronic records
+    assessmentFormIndex: '/assessment-forms',
+    assessmentFormItems: '/assessment-forms/:id/items',
+    userHistoryCreate: '/user-history/create',
+    userHistoryUser: '/user-history/user/:userId',
+    userHistoryShow: '/user-history/:id',
+    userHistoryEdit: '/user-history/:id/edit',
+    userHistoryIndex: '/user-histories',
     // appointment booking
     roomIndex: '/rooms',
     therapistIndex: '/therapists',

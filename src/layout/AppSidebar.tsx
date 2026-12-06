@@ -16,6 +16,7 @@ import {
   ChatIcon,
   BoxCubeIcon,
   FolderIcon,
+  FileIcon,
   ListIcon,
   PageIcon,
   TaskIcon,
@@ -81,6 +82,15 @@ const navItems: NavItem[] = [
       { name: 'درمانگرها', icon: <UserIcon />, path: ROUTES.therapistIndex, requiredPermissions: ['super_admin'] },
       { name: 'نوبت های امروز', icon: <CalenderIcon />, path: ROUTES.todayReservations, requiredPermissions: ['super_admin'] },
       { name: 'لیست نوبت ها', icon: <ListIcon />, path: ROUTES.reservationIndex, requiredPermissions: ['super_admin'] },
+    ],
+    requiredPermissions: ['super_admin']
+  },
+  {
+    icon: <FileIcon />,
+    name: 'پرونده الکترونیک',
+    subItems: [
+      { name: 'لیست فرم های ارزیابی', icon: <ListIcon />, path: ROUTES.assessmentFormIndex, requiredPermissions: ['super_admin'] },
+      { name: 'فرم های تکمیل شده', icon: <ListIcon />, path: ROUTES.userHistoryIndex, requiredPermissions: ['super_admin'] },
     ],
     requiredPermissions: ['super_admin']
   },

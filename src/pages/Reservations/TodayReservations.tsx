@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
 import jalaliday from "jalaliday";
 import "dayjs/locale/fa";
@@ -12,7 +12,7 @@ import Button from "../../components/ui/button/Button.tsx";
 import ApiRequest from "../../classes/ApiRequest";
 import { Permission } from "../../classes/Permission.ts";
 import { ROUTES } from "../../routes.ts";
-import { PlusIcon, TableActionButtonDeleteIcon, TableActionButtonEditIcon } from "../../icons/index.ts";
+import { FolderIcon, PlusIcon, TableActionButtonDeleteIcon, TableActionButtonEditIcon } from "../../icons/index.ts";
 import ConfirmationDialog from "../../components/Modals/ConfirmationDialog";
 import CreateEditReservation from "./CreateEditReservation";
 
@@ -68,6 +68,7 @@ function formatClock(time?: string) {
 }
 
 export default function TodayReservations() {
+  const navigate = useNavigate();
   const allowed = Permission.check(["super_admin"]);
   const today = dayjs().startOf("day");
   const dayTabs = DAY_OFFSETS.map((offset) => {
@@ -275,7 +276,24 @@ export default function TodayReservations() {
                                     >
                                       <TableActionButtonDeleteIcon />
                                     </button>
-                                    
+                                    {reservation.user?.id ? (
+                                      <button
+                                        type="button"
+                                        aria-label="پرونده الکترونیک"
+                                        onClick={() =>
+                                          navigate({
+                                            pathname: ROUTES.userHistoryUser.replace(
+                                              ":userId",
+                                              String(reservation.user?.id)
+                                            ),
+                                            search: `?reservation_id=${reservation.id}`,
+                                          })
+                                        }
+                                        className="inline-flex rounded-lg bg-brand-500 p-1 text-white transition hover:bg-brand-600"
+                                      >
+                                        <FolderIcon />
+                                      </button>
+                                    ) : null}
                                   </div>
                                 </div>
                               </ComponentCard>

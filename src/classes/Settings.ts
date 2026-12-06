@@ -8,6 +8,7 @@ interface HomeApiResponse extends ApiResponse {
       settings: object;
       totals: object[];
       rooms?: object[];
+      therapists?: object[];
     };
   }
 
@@ -48,6 +49,7 @@ class Settings {
             settings: apiResponse.data.settings,
             totals: apiResponse.data.totals,
             rooms: apiResponse.data.rooms ?? [],
+            therapists: apiResponse.data.therapists ?? [],
             // permissions: apiResponse.data.response.permissions,
             // coreSettings: apiResponse.data.response.coreSettings
           }));
@@ -62,6 +64,7 @@ class Settings {
             settings: apiResponse.data.settings,
             totals: apiResponse.data.totals,
             rooms: apiResponse.data.rooms ?? [],
+            therapists: apiResponse.data.therapists ?? [],
             // permissions: apiResponse.data.response.permissions,
             // coreSettings: apiResponse.data.response.coreSettings
           }));

@@ -11,7 +11,7 @@ import ApiRequest, { ApiResponse } from "../../classes/ApiRequest";
 import { Permission } from "../../classes/Permission.ts";
 import { ROUTES } from "../../routes.ts";
 import { MediaDisplay } from "../../utils/adminForm";
-import { ArrowRightIcon, DownloadIcon, PaperPlaneIcon } from "../../icons/index.ts";
+import { DownloadIcon, PaperPlaneIcon } from "../../icons/index.ts";
 
 type TicketStatus = "open" | "in_progress" | "done" | "cancelled" | string;
 

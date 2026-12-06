@@ -8,6 +8,7 @@ const homeSlice = createSlice({
     settings : {},
     totals : {},
     rooms: [],
+    therapists: [],
     //coreSettings: {}
   },
   reducers : {
@@ -15,6 +16,7 @@ const homeSlice = createSlice({
       state.settings = action.payload.settings;
       state.totals = action.payload.totals;
       state.rooms = action.payload.rooms;
+      state.therapists = action.payload.therapists;
       //state.coreSettings = action.payload.coreSettings;
     }
   }

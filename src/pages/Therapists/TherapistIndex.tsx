@@ -13,7 +13,7 @@ import { Modal } from "../../components/ui/modal";
 import { PlusIcon, TableActionButtonEditIcon } from "../../icons/index.ts";
 import { Permission } from "../../classes/Permission.ts";
 import { ROUTES } from "../../routes.ts";
-import { MediaDisplay, mediaUrl, submitAdminResource } from "../../utils/adminForm";
+import { MediaDisplay, submitAdminResource } from "../../utils/adminForm";
 
 type TherapistItem = {
   id: number;

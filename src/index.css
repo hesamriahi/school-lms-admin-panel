@@ -691,6 +691,20 @@ span.flatpickr-weekday,
   @apply !h-auto !w-auto;
 }
 
+.user-history-form-swiper .swiper-button-next,
+.user-history-form-swiper .swiper-button-prev {
+  @apply h-8 w-8 rounded-full border border-gray-200 bg-white text-gray-600 shadow-theme-xs dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300;
+}
+
+.user-history-form-swiper .swiper-button-next:after,
+.user-history-form-swiper .swiper-button-prev:after {
+  @apply text-sm;
+}
+
+.user-history-form-swiper .swiper-button-disabled {
+  @apply opacity-30;
+}
+
 .carouselTwo .swiper-button-next:after,
 .carouselTwo .swiper-button-prev:after,
 .carouselFour .swiper-button-next:after,

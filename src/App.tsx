@@ -56,10 +56,17 @@ import CityIndex from './pages/Areas/CityIndex';
 import CityCreateEdit from './pages/Areas/CityCreateEdit';
 import TicketIndex from './pages/Tickets/TicketIndex';
 import TicketShow from './pages/Tickets/TicketShow';
+import AssessmentFormIndex from './pages/AssessmentForms/AssessmentFormIndex';
+import AssessmentFormItems from './pages/AssessmentForms/AssessmentFormItems';
 import RoomIndex from './pages/Rooms/RoomIndex';
 import TherapistIndex from './pages/Therapists/TherapistIndex';
 import TodayReservations from './pages/Reservations/TodayReservations';
 import ReservationIndex from './pages/Reservations/ReservationIndex';
+import UserHistoryCreateEdit from './pages/UserHistories/UserHistoryCreateEdit';
+import UserHistoryIndex from './pages/UserHistories/UserHistoryIndex';
+import UserHistoryShow from './pages/UserHistories/UserHistoryShow';
+import UserHistoryUser from './pages/UserHistories/UserHistoryUser';
+import IconsGallery from './pages/Icons/IconsGallery';
 // import TaskKanbanPage from "./pages/task/task-kanban";
 
 
@@ -76,6 +83,7 @@ export default function App() {
           {/* Dashboard Layout */}
           <Route element={<AppLayout />}>
             <Route index path={ROUTES.home} element={<Home />} />
+            <Route path={ROUTES.icons} element={<IconsGallery />} />
             {/* Teachers */}
             <Route path={ROUTES.teacherIndex} element={<TeacherIndex />} />
             <Route path={ROUTES.teacherCreate} element={<TeacherCreateEdit />} />
@@ -161,6 +169,15 @@ export default function App() {
             {/* reservations */}
             <Route path={ROUTES.todayReservations} element={<TodayReservations />} />
             <Route path={ROUTES.reservationIndex} element={<ReservationIndex />} />
+            {/* assessment forms */}
+            <Route path={ROUTES.assessmentFormIndex} element={<AssessmentFormIndex />} />
+            <Route path={ROUTES.assessmentFormItems} element={<AssessmentFormItems />} />
+            {/* user history: create uses query params; edit uses :id */}
+            <Route path={ROUTES.userHistoryIndex} element={<UserHistoryIndex />} />
+            <Route path={ROUTES.userHistoryCreate} element={<UserHistoryCreateEdit />} />
+            <Route path={ROUTES.userHistoryUser} element={<UserHistoryUser />} />
+            <Route path={ROUTES.userHistoryEdit} element={<UserHistoryCreateEdit />} />
+            <Route path={ROUTES.userHistoryShow} element={<UserHistoryShow />} />
 
 
 
