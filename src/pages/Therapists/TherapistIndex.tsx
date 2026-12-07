@@ -21,6 +21,7 @@ type TherapistItem = {
   last_name?: string;
   profession?: string;
   resume?: string;
+  priority?: number | null;
   image?: MediaDisplay | null;
 };
 
@@ -40,6 +41,7 @@ export default function TherapistIndex() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [profession, setProfession] = useState("");
+  const [priority, setPriority] = useState("");
   const [resume, setResume] = useState("");
   const [image, setImage] = useState<MediaDisplay | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -48,8 +50,9 @@ export default function TherapistIndex() {
   const columns: TableColumnType[] = [
     { name: "id", label: "شناسه", type: "number", notNumberFormat: true },
     { name: "image", label: "تصویر", type: "customComponent", customComponent: TherapistImage, notSortable: true },
-    { name: "first_name", label: "نام", type: "text" },
-    { name: "last_name", label: "نام خانوادگی", type: "text" },
+    { name: "full_name", label: "نام و نام خانوادگی", type: "text" },
+    { name: "priority", label: "اولویت", type: "number" },
+    { name: "profession", label: "تخصص", type: "text" },
     { name: "created_at", label: "تاریخ ثبت", type: "datetime" },
   ];
 
@@ -58,6 +61,7 @@ export default function TherapistIndex() {
     setFirstName("");
     setLastName("");
     setProfession("");
+    setPriority("");
     setResume("");
     setImage(null);
     setImageFile(null);
@@ -70,6 +74,7 @@ export default function TherapistIndex() {
     setFirstName(item.first_name ?? "");
     setLastName(item.last_name ?? "");
     setProfession(item.profession ?? "");
+    setPriority(item.priority == null ? "" : String(item.priority));
     setResume(item.resume ?? "");
     setImage(item.image ?? null);
     setImageFile(null);
@@ -112,6 +117,7 @@ export default function TherapistIndex() {
         first_name: firstName,
         last_name: lastName,
         profession,
+        priority: priority === "" ? null : Number(priority),
         resume,
       };
       if (imageFile) payload.image = imageFile;
@@ -185,15 +191,27 @@ export default function TherapistIndex() {
                 />
               </div>
             </div>
-            <div>
-              <Label htmlFor="therapist-profession">تخصص</Label>
-              <Input
-                id="therapist-profession"
-                type="text"
-                value={profession}
-                placeholder="مثلاً روانشناس بالینی"
-                onChange={(event) => setProfession(event.target.value)}
-              />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="therapist-profession">تخصص</Label>
+                <Input
+                  id="therapist-profession"
+                  type="text"
+                  value={profession}
+                  placeholder="مثلاً روانشناس بالینی"
+                  onChange={(event) => setProfession(event.target.value)}
+                />
+              </div>
+              <div>
+                <Label htmlFor="therapist-priority">اولویت</Label>
+                <Input
+                  id="therapist-priority"
+                  type="number"
+                  value={priority}
+                  placeholder="اولویت"
+                  onChange={(event) => setPriority(event.target.value)}
+                />
+              </div>
             </div>
             <div>
               <Label>رزومه</Label>
