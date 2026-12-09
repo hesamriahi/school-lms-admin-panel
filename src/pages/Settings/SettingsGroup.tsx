@@ -21,7 +21,7 @@ interface SettingItem {
   group: string;
   label: string;
   name: string;
-  type: 'float' | 'integer' | 'string' | 'boolean';
+  type: 'float' | 'integer' | 'string' | 'boolean' | 'array';
   value: string;
   options: unknown;
   created_at: string;
@@ -32,7 +32,23 @@ interface SettingsApiResponse extends ApiResponse {
   data: { settings: SettingItem[] };
 }
 
-function parseValue(type: string, value: string): string | number | boolean {
+type SettingValue = string | number | boolean | string[];
+
+function parseArrayValue(value: string): string[] {
+  if (value === '' || value == null) return [];
+  try {
+    const parsed = JSON.parse(value);
+    if (Array.isArray(parsed)) {
+      return parsed.map((item) => (item == null ? '' : String(item)));
+    }
+  } catch {
+    return [];
+  }
+  return [];
+}
+
+function parseValue(type: string, value: string): SettingValue {
+  if (type === 'array') return parseArrayValue(value);
   if (value === '' || value == null) {
     if (type === 'boolean') return false;
     return '';
@@ -49,8 +65,12 @@ function parseValue(type: string, value: string): string | number | boolean {
   }
 }
 
-function formatValueForSubmit(type: string, value: string | number | boolean): string | number | boolean {
+function formatValueForSubmit(type: string, value: SettingValue): string | number | boolean {
   if (type === 'boolean') return !!value;
+  if (type === 'array' || Array.isArray(value)) {
+    const list = Array.isArray(value) ? value : [];
+    return JSON.stringify(list);
+  }
   return value;
 }
 
@@ -58,7 +78,7 @@ export default function SettingsGroup() {
   if (Permission.check(['super_admin']) === false) return <Navigate to={ROUTES.home} replace />;
   const { group } = useParams<{ group: string }>();
   const [settings, setSettings] = useState<SettingItem[]>([]);
-  const [values, setValues] = useState<Record<string, string | number | boolean>>({});
+  const [values, setValues] = useState<Record<string, SettingValue>>({});
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
@@ -72,7 +92,7 @@ export default function SettingsGroup() {
         const res = response as SettingsApiResponse;
         const list = res.data?.settings ?? [];
         setSettings(list);
-        const initial: Record<string, string | number | boolean> = {};
+        const initial: Record<string, SettingValue> = {};
         list.forEach((s) => {
           initial[s.name] = parseValue(s.type, s.value);
         });
@@ -82,8 +102,31 @@ export default function SettingsGroup() {
       .finally(() => setIsLoading(false));
   }, [group]);
 
-  const handleChange = (name: string, _type: string, newValue: string | number | boolean) => {
+  const handleChange = (name: string, _type: string, newValue: SettingValue) => {
     setValues((prev) => ({ ...prev, [name]: newValue }));
+  };
+
+  const getArrayItems = (name: string): string[] => {
+    const current = values[name];
+    return Array.isArray(current) ? current : [];
+  };
+
+  const updateArrayItem = (name: string, index: number, itemValue: string) => {
+    const list = [...getArrayItems(name)];
+    list[index] = itemValue;
+    handleChange(name, 'array', list);
+  };
+
+  const removeArrayItem = (name: string, index: number) => {
+    handleChange(
+      name,
+      'array',
+      getArrayItems(name).filter((_, itemIndex) => itemIndex !== index)
+    );
+  };
+
+  const addArrayItem = (name: string) => {
+    handleChange(name, 'array', [...getArrayItems(name), '']);
   };
 
   const handleSubmit = async () => {
@@ -121,6 +164,8 @@ export default function SettingsGroup() {
     case 'general': groupTitle = 'تنظیمات اصلی'; break;
     case 'insurance': groupTitle = 'بیمه'; break;
     case 'userLoan': groupTitle = 'درخواست وام توسط کاربر'; break; 
+    case 'home_page_hero': groupTitle = 'هیوری صفحه اصلی'; break;
+    case 'about_us': groupTitle = 'درباره ما'; break;
 
     default: groupTitle = group;
   }
@@ -136,7 +181,7 @@ export default function SettingsGroup() {
           <>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {settings.map((setting) => (
-                <div key={setting.id}>
+                <div key={setting.id} className={setting.type === 'array' ? 'md:col-span-2' : undefined}>
                   <Label htmlFor={setting.name}>{setting.label}</Label>
                   {setting.type === 'boolean' ? (
                     <div className="mt-2">
@@ -147,6 +192,38 @@ export default function SettingsGroup() {
                         onChange={(checked) => handleChange(setting.name, setting.type, checked)}
                       />
                     </div>
+                  ) : setting.type === 'array' ? (
+                    <div className="mt-2 space-y-2">
+                      {getArrayItems(setting.name).map((item, index) => (
+                        <div key={`${setting.id}-${index}`} className="flex items-center gap-2">
+                          <div className="min-w-0 flex-1">
+                            <Input
+                              id={`${setting.name}-${index}`}
+                              name={`${setting.name}-${index}`}
+                              type="text"
+                              value={item}
+                              onChange={(e) => updateArrayItem(setting.name, index, e.target.value)}
+                            />
+                          </div>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            type="button"
+                            onClick={() => removeArrayItem(setting.name, index)}
+                          >
+                            حذف
+                          </Button>
+                        </div>
+                      ))}
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        type="button"
+                        onClick={() => addArrayItem(setting.name)}
+                      >
+                        افزودن
+                      </Button>
+                    </div>
                   ) : (
                     <Input
                       id={setting.name}
@@ -155,7 +232,8 @@ export default function SettingsGroup() {
                       step={setting.type === 'float' ? 0.01 : undefined}
                       value={(() => {
                         const v = values[setting.name];
-                        return v === undefined || v === null || typeof v === 'boolean' ? '' : v;
+                        if (v === undefined || v === null || typeof v === 'boolean' || Array.isArray(v)) return '';
+                        return v;
                       })()}
                       onChange={(e) => {
                         const v = e.target.value;

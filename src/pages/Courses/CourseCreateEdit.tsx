@@ -171,7 +171,10 @@ export default function CourseCreateEdit() {
   return (
     <div>
       <PageMeta title={isUpdateMode ? "ویرایش دوره" : "ایجاد دوره"} />
-      <PageBreadcrumb pageTitle={isUpdateMode ? "ویرایش دوره" : "ایجاد دوره"} />
+      <PageBreadcrumb
+        pageTitle={isUpdateMode ? "ویرایش دوره" : "ایجاد دوره"}
+        onBack={() => navigate(ROUTES.courseIndex)}
+      />
       <ComponentCard title="اطلاعات دوره">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div>
@@ -197,16 +200,14 @@ export default function CourseCreateEdit() {
               onChange={(option) => setForm({ ...form, teacher_id: option?.value ?? "", teacher_name: option?.label ?? "" })}
             />
           </div>
-          {isUpdateMode && (
-            <div>
-              <Label>وضعیت انتشار</Label>
-              <select className={selectClassName} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
-                <option value="draft">پیش‌نویس</option>
-                <option value="published">منتشر شده</option>
-                <option value="archived">آرشیو</option>
-              </select>
-            </div>
-          )}
+          <div>
+            <Label>وضعیت انتشار</Label>
+            <select className={selectClassName} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <option value="draft">پیش نویس</option>
+              <option value="published">منتشر شده</option>
+              <option value="archived">آرشیو شده</option>
+            </select>
+          </div>
           <div>
             <Label>مدت (دقیقه)</Label>
             <Input type="number" value={form.duration} onChange={(e) => setForm({ ...form, duration: parseInt(e.target.value) || 0 })} />

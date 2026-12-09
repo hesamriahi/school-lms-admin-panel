@@ -15,7 +15,7 @@ const PageBreadcrumb: React.FC<BreadcrumbProps> = ({ pageTitle, onBack }) => {
             type="button"
             onClick={onBack}
             aria-label="بازگشت"
-            className="inline-flex size-8 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white/90"
+            className="inline-flex size-8 items-center border border-gray-200 dark:border-white/10 justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white/90 transition-transform duration-200 hover:scale-110 active:scale-80 "
           >
             <svg className="fill-current" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path

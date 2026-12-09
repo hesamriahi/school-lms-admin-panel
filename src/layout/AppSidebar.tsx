@@ -134,7 +134,9 @@ const SETTINGS_GROUP_LABELS: Record<string, string> = {
   loans: 'وام',
   general: 'تنظیمات اصلی',
   insurance: 'بیمه',
-  userLoan: 'درخواست وام توسط کاربر'
+  userLoan: 'درخواست وام توسط کاربر',
+  home_page_hero: 'هیروی صفحه اصلی',
+  about_us: 'درباره ما'
 };
 function getSettingsGroupLabel(key: string): string {
   return SETTINGS_GROUP_LABELS[key] ?? key;
