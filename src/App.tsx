@@ -48,6 +48,8 @@ import SectionIndex from './pages/Sections/SectionIndex';
 import SectionCreateEdit from './pages/Sections/SectionCreateEdit';
 import SliderIndex from './pages/Sliders/SliderIndex';
 import SliderCreateEdit from './pages/Sliders/SliderCreateEdit';
+import ProductIndex from './pages/Products/ProductIndex';
+import ProductCreateEdit from './pages/Products/ProductCreateEdit';
 import GatewayIndex from './pages/Gateways/GatewayIndex';
 import GatewayCreateEdit from './pages/Gateways/GatewayCreateEdit';
 import ProvinceIndex from './pages/Areas/ProvinceIndex';
@@ -120,6 +122,10 @@ export default function App() {
             <Route path={ROUTES.sliderIndex} element={<SliderIndex />} />
             <Route path={ROUTES.sliderCreate} element={<SliderCreateEdit />} />
             <Route path={ROUTES.sliderEdit} element={<SliderCreateEdit />} />
+            {/* Products */}
+            <Route path={ROUTES.productIndex} element={<ProductIndex />} />
+            <Route path={ROUTES.productCreate} element={<ProductCreateEdit />} />
+            <Route path={ROUTES.productEdit} element={<ProductCreateEdit />} />
             {/* Gateways */}
             <Route path={ROUTES.gatewayIndex} element={<GatewayIndex />} />
             <Route path={ROUTES.gatewayCreate} element={<GatewayCreateEdit />} />

@@ -13,6 +13,7 @@ import { TrashBinIcon } from "../../icons/index.ts";
 import ApiRequest from "../../classes/ApiRequest";
 import { Permission } from "../../classes/Permission.ts";
 import { ROUTES } from "../../routes.ts";
+import { useNavigate } from "react-router-dom";
 
 type AssessmentForm = {
   id: number;
@@ -88,6 +89,7 @@ function mapServerItem(raw: Record<string, unknown>): ItemDraft {
 }
 
 export default function AssessmentFormItems() {
+  const navigate = useNavigate();
   if (Permission.check(["super_admin"]) === false) return <Navigate to={ROUTES.home} replace />;
 
   const { id: assessmentFormId } = useParams();
@@ -244,7 +246,7 @@ export default function AssessmentFormItems() {
   return (
     <>
       <PageMeta title={pageTitle} />
-      <PageBreadcrumb pageTitle={pageTitle} />
+      <PageBreadcrumb pageTitle={pageTitle} onBack={() => navigate(ROUTES.assessmentFormIndex)} />
       {form?.description ? (
         <p className="mb-4 text-xs text-gray-500 dark:text-gray-400">{form.description}</p>
       ) : null}

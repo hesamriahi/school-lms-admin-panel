@@ -22,6 +22,7 @@ import {
   TaskIcon,
   BoltIcon,
   CalenderIcon,
+  BoxIconLine,
 } from '../icons';
 import { useSidebar } from '../context/SidebarContext';
 import { ROUTES } from '../routes';
@@ -52,12 +53,6 @@ const navItems: NavItem[] = [
     requiredPermissions: ['super_admin']
   },
   {
-    icon: <GroupIcon />,
-    name: 'اساتید',
-    path: ROUTES.teacherIndex,
-    requiredPermissions: ['super_admin']
-  },
-  {
     icon: <ChatIcon />,
     name: 'نظرات هنرجویان',
     path: ROUTES.studentCommentIndex,
@@ -67,6 +62,7 @@ const navItems: NavItem[] = [
     icon: <DocsIcon />,
     name: 'آموزش',
     subItems: [
+      { name: 'اساتید', icon: <GroupIcon />, path: ROUTES.teacherIndex, requiredPermissions: ['super_admin'] },
       { name: 'دسته‌بندی‌ها', icon: <FolderIcon />, path: ROUTES.categoryIndex, requiredPermissions: ['super_admin'] },
       { name: 'دوره‌ها', icon: <DocsIcon />, path: ROUTES.courseIndex, requiredPermissions: ['super_admin'] },
       { name: 'پلن‌ها', icon: <TaskIcon />, path: ROUTES.planIndex, requiredPermissions: ['super_admin'] },
@@ -101,6 +97,12 @@ const navItems: NavItem[] = [
       { name: 'اسلایدرها', icon: <PageIcon />, path: ROUTES.sliderIndex, requiredPermissions: ['super_admin'] },
       { name: 'سکشن‌های صفحه اصلی', icon: <ListIcon />, path: ROUTES.sectionIndex, requiredPermissions: ['super_admin'] }
     ],
+    requiredPermissions: ['super_admin']
+  },
+  {
+    icon: <BoxIconLine />,
+    name: 'محصولات',
+    path: ROUTES.productIndex,
     requiredPermissions: ['super_admin']
   },
   {
