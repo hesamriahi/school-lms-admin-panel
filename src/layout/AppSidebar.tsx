@@ -23,6 +23,7 @@ import {
   BoltIcon,
   CalenderIcon,
   BoxIconLine,
+  ShoppingIcon,
 } from '../icons';
 import { useSidebar } from '../context/SidebarContext';
 import { ROUTES } from '../routes';
@@ -105,6 +106,13 @@ const navItems: NavItem[] = [
     path: ROUTES.productIndex,
     requiredPermissions: ['super_admin']
   },
+  {
+    icon: <ShoppingIcon />,
+    name: 'سفارشات',
+    path: ROUTES.orderIndex,
+    requiredPermissions: ['super_admin']
+  },
+
   {
     icon: <BoltIcon />,
     name: 'درگاه‌های پرداخت',

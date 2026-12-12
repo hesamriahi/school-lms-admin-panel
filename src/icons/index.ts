@@ -59,6 +59,7 @@ import { ReactComponent as SweepCleaningIcon } from './sweep-cleaning.svg?react'
 import { ReactComponent as SearchIcon } from './search.svg?react';
 import { ReactComponent as TickIcon } from './tick.svg?react';
 import { ReactComponent as MultiplyIcon } from './multiply.svg?react';
+import { ReactComponent as ShoppingIcon } from './shopping-icon.svg?react';
 
 export {
   MultiplyIcon,
@@ -122,4 +123,5 @@ export {
   HorizontaLDots,
   ChevronUpIcon,
   ChatIcon,
+  ShoppingIcon,
 };

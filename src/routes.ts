@@ -64,6 +64,9 @@ export const ROUTES = {
     productIndex: '/products',
     productCreate: '/products/create',
     productEdit: '/products/:id/edit',
+    // orders
+    orderIndex: '/orders',
+    orderShow: '/orders/:id',
     // gateways
     gatewayIndex: '/gateways',
     gatewayCreate: '/gateways/create',
