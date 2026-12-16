@@ -48,6 +48,11 @@ import SectionIndex from './pages/Sections/SectionIndex';
 import SectionCreateEdit from './pages/Sections/SectionCreateEdit';
 import SliderIndex from './pages/Sliders/SliderIndex';
 import SliderCreateEdit from './pages/Sliders/SliderCreateEdit';
+import GalleryIndex from './pages/Galleries/GalleryIndex';
+import GalleryCreateEdit from './pages/Galleries/GalleryCreateEdit';
+import GalleryItemIndex from './pages/Galleries/GalleryItemIndex';
+import BlogIndex from './pages/Blogs/BlogIndex';
+import BlogCreateEdit from './pages/Blogs/BlogCreateEdit';
 import ProductIndex from './pages/Products/ProductIndex';
 import ProductCreateEdit from './pages/Products/ProductCreateEdit';
 import OrderIndex from './pages/Orders/OrderIndex';
@@ -124,6 +129,15 @@ export default function App() {
             <Route path={ROUTES.sliderIndex} element={<SliderIndex />} />
             <Route path={ROUTES.sliderCreate} element={<SliderCreateEdit />} />
             <Route path={ROUTES.sliderEdit} element={<SliderCreateEdit />} />
+            {/* Galleries */}
+            <Route path={ROUTES.galleryIndex} element={<GalleryIndex />} />
+            <Route path={ROUTES.galleryCreate} element={<GalleryCreateEdit />} />
+            <Route path={ROUTES.galleryEdit} element={<GalleryCreateEdit />} />
+            <Route path={ROUTES.galleryItems} element={<GalleryItemIndex />} />
+            {/* Blogs */}
+            <Route path={ROUTES.blogIndex} element={<BlogIndex />} />
+            <Route path={ROUTES.blogCreate} element={<BlogCreateEdit />} />
+            <Route path={ROUTES.blogEdit} element={<BlogCreateEdit />} />
             {/* Products */}
             <Route path={ROUTES.productIndex} element={<ProductIndex />} />
             <Route path={ROUTES.productCreate} element={<ProductCreateEdit />} />

@@ -7,7 +7,7 @@ export type MediaDisplay = {
 };
 
 export function mediaUrl(media?: MediaDisplay | null) {
-  return media?.conversions?.sm || media?.url || "";
+  return media?.url || media?.conversions?.sm || "";
 }
 
 export const selectClassName =

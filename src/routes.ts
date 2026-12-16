@@ -60,6 +60,15 @@ export const ROUTES = {
     sliderIndex: '/sliders',
     sliderCreate: '/sliders/create',
     sliderEdit: '/sliders/:id/edit',
+    // galleries
+    galleryIndex: '/galleries',
+    galleryCreate: '/galleries/create',
+    galleryEdit: '/galleries/:id/edit',
+    galleryItems: '/galleries/:id/items',
+    // blogs
+    blogIndex: '/blogs',
+    blogCreate: '/blogs/create',
+    blogEdit: '/blogs/:id/edit',
     // products
     productIndex: '/products',
     productCreate: '/products/create',

@@ -96,7 +96,9 @@ const navItems: NavItem[] = [
     name: 'محتوای سایت',
     subItems: [
       { name: 'اسلایدرها', icon: <PageIcon />, path: ROUTES.sliderIndex, requiredPermissions: ['super_admin'] },
-      { name: 'سکشن‌های صفحه اصلی', icon: <ListIcon />, path: ROUTES.sectionIndex, requiredPermissions: ['super_admin'] }
+      { name: 'سکشن‌های صفحه اصلی', icon: <ListIcon />, path: ROUTES.sectionIndex, requiredPermissions: ['super_admin'] },
+      { name: 'گالری تصاویر', icon: <GridIcon />, path: ROUTES.galleryIndex, requiredPermissions: ['super_admin'] },
+      { name: 'مقالات', icon: <DocsIcon />, path: ROUTES.blogIndex, requiredPermissions: ['super_admin'] }
     ],
     requiredPermissions: ['super_admin']
   },
